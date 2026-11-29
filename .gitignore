@@ -1,9 +1,8 @@
 node_modules/
 dist/
-dist-electron/
-release/
+src-tauri/target/
+src-tauri/gen/
 *.log
 .DS_Store
 .env
 .env.local
-dist-electron/src

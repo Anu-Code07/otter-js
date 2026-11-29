@@ -4,7 +4,7 @@ import { otterDefinition } from '../src/pets/otter/definition';
 
 describe('otterDefinition', () => {
   it('has all required animations', () => {
-    const frames = createAnimationFrames();
+    const frames = createAnimationFrames('otter');
     const required = Object.keys(frames);
     expect(required.length).toBeGreaterThan(15);
     for (const key of required) {

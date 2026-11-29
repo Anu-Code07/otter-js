@@ -1,4 +1,4 @@
-import type { PersonalityDefinition } from '../types/pet';
+import type { PersonalityDefinition } from '../../types/pet';
 
 export const otterPersonality: PersonalityDefinition = {
   idleBehaviours: [

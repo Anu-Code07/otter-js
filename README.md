@@ -1,208 +1,61 @@
 # PixelPaw 🦦
 
-A tiny **pixel-art otter** that lives on your desktop while you code.
+**A pixel pet that lives on your desktop and reacts to Claude Code.**
 
-PixelPaw watches your desktop, reacts to your cursor, and alerts you when something needs your attention — Claude, permission dialogs, builds, terminals, git, and custom integrations.
+- 🧠 **Claude is working** → your otter is thinking hard
+- 👀 **Claude needs you** → it shakes and yells "approve Bash?" until you do
+- 🚢 **Task done** → it celebrates
+- 😱 **Tests fail** → it panics
+- ⛑️ **Running with `--dangerously-skip-permissions`** → it puts on a hard hat and gets nervous
+- 📱 **An agent is driving your phone through [Mobius](https://github.com/Anu-Code07/mobius)** → it watches the phone
+- 🍣 **It eats your tokens.** The more Claude Code you use today, the chubbier it gets: *snack-sized → well fed → chonky → absolute unit → OH LAWD HE COMIN*
 
-> "I have a tiny otter living on my desktop while I code."
+Click the otter to **toss it a fish 🐟**, then click again right as the fish reaches its mouth to catch it. Chain catches for combos.
 
-## Features
+At the end of the day, right-click → **Share today's card 📸** to get a brag card for X or LinkedIn: tokens eaten, tasks shipped, approvals, panics, fish caught.
 
-- **Transparent desktop overlay** — frameless, always-on-top pixel otter
-- **Cursor reactions** — looks, approaches, interacts (with personality-driven randomness)
-- **Attention framework** — unified system for multiple alert sources
-- **Claude detection** — local process/window detection (no screenshots)
-- **Permission dialog detection** — macOS/Windows/Linux window title heuristics
-- **Build & terminal watchers** — monitor log files for failures and prompts
-- **Git detection** — merge conflicts and dirty states
-- **Meeting detection** — Zoom, Teams, Google Meet, and similar calls (pet sits quietly)
-- **Integration webhook** — local HTTP API for VS Code, CI, custom tools
-- **System tray** — pause, settings, quick controls
-- **Do not disturb** — scheduled quiet hours
-- **Developer simulation** — test all attention sources without real triggers
-- **Privacy-first** — everything runs locally
+## Install
 
-## Install & Run (easiest — Mac or Windows)
+Download the latest `.dmg` (macOS), `.msi`/`.exe` (Windows) or `.AppImage`/`.deb` (Linux) from [Releases](https://github.com/Anu-Code07/otter-js/releases). It's about 2–5 MB.
 
-Requires **Node.js 18+**.
+Then right-click the pet → **Connect to Claude Code**. That's it.
 
-### One-liner (no install)
+## How it works
 
-```bash
-npx pixel-paw
-```
+Connecting adds a few [hooks](https://docs.anthropic.com/en/docs/claude-code/hooks) to `~/.claude/settings.json` (a backup is saved next to it as `settings.json.pixelpaw.bak`). Each hook pipes Claude Code's event to `http://127.0.0.1:47832` with a 1-second timeout and always exits 0, so it can never slow down or block Claude. Your other hooks are left alone; disconnecting removes only PixelPaw's.
 
-### Global install
+Token counts come from the transcripts Claude Code already keeps in `~/.claude/projects` (input + output + cache writes; cache reads are skipped). Nothing leaves your machine.
 
-```bash
-npm install -g pixel-paw
-pixel-paw
-```
+## Controls
 
-First run downloads Electron (~150MB) — this is normal.
+| | |
+|---|---|
+| Click | Toss a fish / catch it |
+| Drag | Move the pet |
+| Right-click | Pet & size, share card, Claude Code connection, launch at login, quit |
+| Tray icon | Same essentials, plus *Reset position* if the pet ever goes missing |
 
-| Platform | After launch |
-|----------|----------------|
-| **Mac** | Otter on desktop + menu bar tray icon |
-| **Windows** | Otter on desktop + system tray icon |
+Five pets: otter, cat, penguin, raccoon, dragon.
 
-**Mac:** If permission detection is weak, grant **System Settings → Privacy & Security → Accessibility** to Terminal or your terminal app.
+## Develop
 
-**Windows:** Allow through SmartScreen if prompted on first Electron download.
-
-### Tray & controls
-
-- **Right-click otter** → Pause, Settings, Quit  
-- **Tray icon** → Settings, toggle alerts, quit  
-- **Settings → Developer Mode** → test alerts without real triggers
-
----
-
-## Quick Start (from source)
-
-### Mac
+Needs Node 18+ and Rust.
 
 ```bash
-git clone https://github.com/Anu-Code07/otter-js.git pixel-paw
-cd pixel-paw
 npm install
-npm run dev
+npm run dev          # app with hot reload
+npm test             # UI logic tests
+npm run test:rust    # hook + token parser tests
+npm run build        # release bundles in src-tauri/target/release/bundle
 ```
 
-### Windows (PowerShell)
+Built with [Tauri 2](https://tauri.app): React draws the pet, a small Rust core handles the window, tray, hook server and token counting.
 
-```powershell
-git clone https://github.com/Anu-Code07/otter-js.git pixel-paw
-cd pixel-paw
-npm install
-npm run dev
-```
-
-### Build an installer
+Fake a Claude event without Claude:
 
 ```bash
-npm run build
-npm run package
+curl --data-binary '{"hook_event_name":"Notification","session_id":"x","message":"Claude needs your permission to use Bash"}' http://127.0.0.1:47832/claude
 ```
-
-| Platform | Output |
-|----------|--------|
-| macOS | `release/PixelPaw-x.x.x.dmg` |
-| Windows | `release/PixelPaw Setup x.x.x.exe` |
-| Linux | `release/PixelPaw-x.x.x.AppImage` |
-
-**Mac first launch:** Right-click app → Open (unsigned apps).  
-**Windows:** SmartScreen → More info → Run anyway (self-built).
-
-## How to Use
-
-### Desktop otter
-
-| Action | Result |
-|--------|--------|
-| Hover near otter | Looks toward cursor |
-| Click otter | Wave, excited, speech bubbles |
-| Drag otter | Reposition on desktop |
-| Right-click | Pause, settings, quit |
-
-### Settings
-
-Open via tray → **Settings** or right-click otter → **Settings**.
-
-| Section | Options |
-|---------|---------|
-| **General** | Size, opacity, startup, always on top |
-| **Behaviour** | Follow cursor, wandering, sleep |
-| **Attention Alerts** | Master toggle, notifications, DND hours |
-| **Attention Sources** | Per-source detect/alert toggles |
-| **Appearance** | Pet selector (otter available now) |
-| **Developer Mode** | Simulate all attention sources |
-
-### Attention Sources
-
-| Source | What it detects |
-|--------|-----------------|
-| **Claude** | Claude Desktop process + window state |
-| **Permission** | OS permission/access dialogs |
-| **Build / CI** | Failures/success in `build.log` |
-| **Terminal** | Prompts and errors in `terminal.log` |
-| **Git** | Merge conflicts in repo |
-| **Integration** | Webhook from VS Code, scripts, CI |
-
-### Log watching
-
-```bash
-mkdir -p ~/.pixelpaw
-npm run build 2>&1 | tee ~/.pixelpaw/build.log
-npm test 2>&1 | tee ~/.pixelpaw/terminal.log
-```
-
-Or set custom paths in Settings → Attention Sources.
-
-### Webhook integration
-
-```bash
-curl -X POST http://127.0.0.1:47832/attention \
-  -H 'Content-Type: application/json' \
-  -d '{"status":"needs_user","message":"CI failed","title":"GitHub Actions"}'
-```
-
-See [integrations/README.md](integrations/README.md) for VS Code extension and API docs.
-
-### macOS permissions
-
-For Claude and permission detection, grant **Accessibility** access:
-
-**System Settings → Privacy & Security → Accessibility** → add PixelPaw (or Terminal when running from source).
-
-## Architecture
-
-```text
-Attention Sources → AttentionManager → IPC → Pet State Machine → Otter
-     ↑
-  Claude / Permission / Build / Terminal / Git / Webhook
-```
-
-```text
-pixel-paw/
-├── electron/services/attention/   # Attention framework
-├── electron/platform/             # OS-specific detection
-├── src/pets/                      # Pet definitions + registry
-├── integrations/                  # VS Code extension, webhook docs
-└── public/assets/pets/otter/      # Pixel sprites (64×64 PNG)
-```
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Development mode |
-| `npm run build` | Production build |
-| `npm run package` | Create OS installer |
-| `npm run test` | Run tests |
-| `npm run lint` | ESLint |
-
-## Privacy
-
-- ❌ No keyboard recording
-- ❌ No screenshot uploads
-- ❌ No cloud telemetry
-- ❌ No conversation access
-- ✅ Local webhook on `127.0.0.1` only
-- ✅ OS signals and optional log files only
-
-## Adding Pets
-
-1. Add sprites to `public/assets/pets/<animal>/`
-2. Create `src/pets/<animal>/definition.ts`
-3. Register in `src/pets/registry.ts`
-
-## Adding Attention Sources
-
-1. Create `electron/services/attention/MySource.ts` extending `BaseAttentionSource`
-2. Register in `AttentionManager.ts`
-3. Add settings toggles in `src/types/system.ts`
-4. Add UI in `SettingsWindow.tsx`
 
 ## License
 
