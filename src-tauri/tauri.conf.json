@@ -18,7 +18,14 @@
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "app",
+      "dmg",
+      "nsis",
+      "msi",
+      "deb",
+      "rpm"
+    ],
     "category": "Utility",
     "shortDescription": "A pixel pet for Claude Code",
     "icon": [

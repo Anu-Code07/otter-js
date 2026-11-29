@@ -16,7 +16,7 @@ At the end of the day, right-click → **Share today's card 📸** to get a brag
 
 ## Install
 
-Download the latest `.dmg` (macOS), `.msi`/`.exe` (Windows) or `.AppImage`/`.deb` (Linux) from [Releases](https://github.com/Anu-Code07/otter-js/releases). It's about 2–5 MB.
+Download the latest `.dmg` (macOS), `.msi`/`.exe` (Windows) or `.deb`/`.rpm` (Linux) from [Releases](https://github.com/Anu-Code07/otter-js/releases). It's 2–5 MB.
 
 Then right-click the pet → **Connect to Claude Code**. That's it.
 
