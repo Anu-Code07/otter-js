@@ -29,7 +29,8 @@
     "lint": "eslint . --ext .ts,.tsx",
     "test": "vitest run --config vitest.config.ts",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
-    "generate:sprites": "tsx scripts/generate-sprites.ts"
+    "generate:sprites": "tsx scripts/generate-sprites.ts",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.5.0",
