@@ -160,9 +160,6 @@ export function Pet() {
         case 'needs_you':
           setNeedsText('Claude is waiting 👀');
           break;
-        case 'yolo':
-          say('no permissions?? 😰', 3500);
-          break;
         case 'phone':
           say("agent's on your phone 📱", 3000);
           break;

@@ -6,7 +6,7 @@
 - 👀 **Claude needs you** → it shakes and yells "approve Bash?" until you do
 - 🚢 **Task done** → it celebrates
 - 😱 **Tests fail** → it panics
-- ⛑️ **Running with `--dangerously-skip-permissions`** → it puts on a hard hat and gets nervous
+- ⛑️ **Running with `--dangerously-skip-permissions`** → it wears a hard hat
 - 📱 **An agent is driving your phone through [Mobius](https://github.com/Anu-Code07/mobius)** → it watches the phone
 - 🍣 **It eats your tokens.** The more Claude Code you use today, the chubbier it gets: *snack-sized → well fed → chonky → absolute unit → OH LAWD HE COMIN*
 

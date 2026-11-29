@@ -17,7 +17,7 @@ export interface Session {
 
 export type Sessions = Record<string, Session>;
 export type Mood = 'idle' | 'working' | 'needs_you' | 'phone';
-export type Reaction = 'shipped' | 'panic' | 'needs_you' | 'approval' | 'phone' | 'yolo' | null;
+export type Reaction = 'shipped' | 'panic' | 'needs_you' | 'approval' | 'phone' | null;
 
 /** A "working" session that goes silent this long was probably interrupted. */
 export const STALE_MS = 5 * 60_000;
@@ -52,7 +52,6 @@ export function reactionFor(ev: ClaudeEvent, before: Session | undefined, now: n
   if (ev.event === 'Notification') {
     return /permission/i.test(ev.message ?? '') ? 'approval' : 'needs_you';
   }
-  if (ev.mode === 'bypassPermissions' && !before?.yolo) return 'yolo';
   if (isMobiusTool(ev.tool) && (!before || now - before.phoneAt > PHONE_MS)) return 'phone';
   return null;
 }

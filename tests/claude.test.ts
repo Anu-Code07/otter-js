@@ -41,7 +41,7 @@ describe('claude moods', () => {
     expect(reactionFor(ev('PostToolUse', { failed: true }), undefined, 0)).toBe('panic');
     expect(reactionFor(ev('Notification', { message: 'needs your permission to use Edit' }), undefined, 0)).toBe('approval');
     expect(reactionFor(ev('Notification', { message: 'Claude is waiting for your input' }), undefined, 0)).toBe('needs_you');
-    expect(reactionFor(ev('PreToolUse', { mode: 'bypassPermissions' }), undefined, 0)).toBe('yolo');
+    expect(reactionFor(ev('PreToolUse', { mode: 'bypassPermissions' }), undefined, 0)).toBe(null);
     expect(reactionFor(ev('PreToolUse'), undefined, 0)).toBeNull();
   });
 });
